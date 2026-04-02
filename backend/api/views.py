@@ -6,10 +6,7 @@ from . import services
 @api_view(['GET'])
 
 def character_list(request):
-    """
-    GET /api/characters/
-    Query params: page, name, status (alive|dead|unknown), species
-    """
+
     page    = request.query_params.get('page', 1)
     name    = request.query_params.get('name')
     status  = request.query_params.get('status')

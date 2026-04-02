@@ -10,26 +10,40 @@ export default function App() {
   const [error, setError]           = useState<string | null>(null);
   const [page, setPage]             = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [status, setStatus] = useState<string>("");
 
   useEffect(() => {
     setLoading(true);
     setError(null);
 
-    getCharacters(page)
+    getCharacters(page, status)
       .then((data: ApiResponse) => {
         setCharacters(data.results);
         setTotalPages(data.info.pages);
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
-  }, [page]);
+  }, [page, status]);
 
   return (
     <div className="app">
+
       <header className="app-header">
         <h1 className="app-title">Rick & Morty</h1>
         <p className="app-subtitle">Wubba lubba dub dub!</p>
+
+        <select
+          className="status-select"
+          value={status}
+          onChange={(e) => { setStatus(e.target.value); setPage(1); }}
+        >
+          <option value="">Todos</option>
+          <option value="Alive">Vivos</option>
+          <option value="Dead">Muertos</option>
+          <option value="Unknown">Desconocido</option>
+        </select>
       </header>
+
 
       {loading && <p className="app-message">Cargando personajes...</p>}
       {error   && <p className="app-message error">{error}</p>}
