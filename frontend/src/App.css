@@ -1,0 +1,84 @@
+
+
+body {
+  background: #010409;
+  color: #e6f1fb;
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.app-title {
+  font-family: 'Creepster', cursive;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: #1f6feb;
+  letter-spacing: 2px;
+  text-shadow: 0 0 30px rgba(31, 111, 235, 0.5);
+}
+
+.app-subtitle {
+  font-size: 1rem;
+  color: #7aa2cc;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+
+.app-message {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #7aa2cc;
+  margin: 3rem 0;
+}
+.app-message.error { color: #f87171; }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.pagination button {
+  background: transparent;
+  border: 1px solid #1f6feb;
+  color: #7aa2cc;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #1f6feb22;
+  color: #e6f1fb;
+}
+
+.pagination button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  color: #7aa2cc;
+  font-size: 0.9rem;
+}
